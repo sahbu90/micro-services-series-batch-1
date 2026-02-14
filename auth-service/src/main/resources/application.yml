@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: auth-service
+
+  # Optional: Agar config server nahi chal raha toh 'optional:' error se bachayega
+  config:
+    import: "configserver:http://localhost:8888"
+
+#  datasource:
+#    url: jdbc:h2:mem:authdb
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password:
+#
+#  jpa:
+#    database-platform: org.hibernate.dialect.H2Dialect
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console
+
+# JWT secret (Root level properties)
+jwt:
+  secret: ZmFrZS1zZWNyZXQta2V5LWZvci1qd3QtdGVzdA==
+  expiration: 3600000

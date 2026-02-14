@@ -1,0 +1,43 @@
+#spring:
+#  application:
+#    name: order-service
+#
+#  kafka:
+#    admin:
+#      enabled: false   # KafkaAdmin disable
+#    bootstrap-servers: localhost:9092
+#    consumer:
+#      group-id: order-service-group
+#      auto-offset-reset: earliest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#
+#eureka:
+#  client:
+#    register-with-eureka: true
+#    fetch-registry: true
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+
+spring:
+  application:
+    name: order-service
+
+  # 🔥 THIS IS THE KEY (Config Server)
+  config:
+    import: "configserver:http://localhost:8888"
+
+  # Kafka (consumer only, no admin / no broker requirement at startup)
+  kafka:
+    consumer:
+      group-id: order-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

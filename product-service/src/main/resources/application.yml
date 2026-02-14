@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: product-service
+
+  # 🔥 THIS IS THE KEY (Config Server)
+  config:
+    import: "configserver:http://localhost:8888"
+
